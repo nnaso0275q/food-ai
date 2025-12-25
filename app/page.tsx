@@ -150,7 +150,7 @@ export default function Home() {
                   </div>
 
                   <RotateCcw
-                    className="w-10 h-8"
+                    className="w-6 h-6"
                     onClick={() => window.location.reload()}
                   />
                 </div>

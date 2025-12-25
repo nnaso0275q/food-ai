@@ -46,7 +46,7 @@ export const GeminiAi = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <Image width={12} height={12} src="/chat.svg" alt="chat"></Image>
+        <Image width={50} height={40} src="/chat.svg" alt="chat"></Image>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-[380px] h-[472px] flex flex-col">
