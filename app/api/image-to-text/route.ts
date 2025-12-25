@@ -1,18 +1,30 @@
+import { NextResponse } from "next/server";
 import { GoogleGenAI } from "@google/genai";
-import { NextRequest, NextResponse } from "next/server";
+
+export const config = { api: { bodyParser: false } };
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-export async function POST(req: NextRequest) {
-  const { imageFile } = await req.json();
-
-  const response = await ai.models.generateContent({
-    model: "gemini-2.5-flash",
-    contents: `Upload an image and let AI describe what it sees.
-
-Our system uses advanced vision models to analyze the content of your image and instantly generate a clear, human-like text description.
-User question: "${imageFile}"`,
-  });
-  console.log(response.text);
-  return NextResponse.json({ message: response.text });
+async function readFile(req: Request): Promise<Uint8Array> {
+  const arrayBuffer = await req.arrayBuffer();
+  return new Uint8Array(arrayBuffer);
 }
+
+export async function POST(req: Request) {
+  try {
+    const imageData = await readFile(req); 
+
+    // Gemini API-д илгээх
+    const response = await ai.models.generateContent({
+      model: "gemini-2.5-flash",
+      contents: "Describe this image in detail: <image bytes>",
+    });
+
+    return NextResponse.json({ extractedText: response.text });
+  } catch (err: any) {
+    return NextResponse.json({ error: err.message });
+  }
+}
+
+
+
