@@ -12,19 +12,16 @@ async function readFile(req: Request): Promise<Uint8Array> {
 
 export async function POST(req: Request) {
   try {
-    const imageData = await readFile(req); 
+    const imageData = await readFile(req);
 
-    // Gemini API-д илгээх
     const response = await ai.models.generateContent({
       model: "gemini-2.5-flash",
       contents: "Describe this image in detail: <image bytes>",
     });
 
     return NextResponse.json({ extractedText: response.text });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Unknown error";
+    return NextResponse.json({ error: message });
   }
 }
-
-
-

@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import React, { useState } from "react";
 import { GeminiAi } from "./_components/GeminiAi";
 import { RotateCcw } from "lucide-react";
+import Image from "next/image";
 
 export default function Home() {
   // Text to Image
@@ -139,7 +140,12 @@ export default function Home() {
               <TabsContent value="image">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <img src="/star.svg"></img>
+                    <Image
+                      alt="star"
+                      width={24}
+                      height={24}
+                      src="/star.svg"
+                    ></Image>
                     <div className="">Image analysis</div>
                   </div>
 
@@ -171,11 +177,13 @@ export default function Home() {
                 {/* Preview */}
                 {imagePreview && (
                   <div className="mt-2">
-                    <img
+                    <Image
+                      width={24}
+                      height={24}
                       src={imagePreview}
                       alt="Preview"
                       className="object-cover border rounded-md"
-                    ></img>
+                    ></Image>
                   </div>
                 )}
 
@@ -187,7 +195,12 @@ export default function Home() {
                   {isExtracting ? "Generatng..." : "Generate"}
                 </Button>
                 <div className="mt-12 gap-2 flex items-center">
-                  <img src="/file.svg"></img>
+                  <Image
+                    alt="star"
+                    width={24}
+                    height={24}
+                    src="/file.svg"
+                  ></Image>
                   <p>Here is summary</p>
                 </div>
                 <div className=" text-muted-foreground mt-2 font-normal text-sm">
@@ -210,7 +223,12 @@ export default function Home() {
               <TabsContent value="ingredient">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <img src="/star.svg"></img>
+                    <Image
+                      alt="star"
+                      width={24}
+                      height={24}
+                      src="/star.svg"
+                    ></Image>
                     <div className="">Ingredient recognition</div>
                   </div>
 
@@ -236,7 +254,12 @@ export default function Home() {
                   {isGenerating ? "Generating..." : "Generate"}
                 </Button>
                 <div className="mt-12 gap-2 flex items-center">
-                  <img src="/file.svg"></img>
+                  <Image
+                    alt="star"
+                    width={24}
+                    height={24}
+                    src="/file.svg"
+                  ></Image>
                   <p>Identified Ingredients</p>
                 </div>
                 <div className="text-muted-foreground mt-2 font-normal text-sm">
@@ -259,7 +282,12 @@ export default function Home() {
               <TabsContent value="created">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <img src="/star.svg"></img>
+                    <Image
+                      alt="star"
+                      width={24}
+                      height={24}
+                      src="/star.svg"
+                    ></Image>
                     <div className="">Food image creator</div>
                   </div>
                   <button>
@@ -287,13 +315,20 @@ export default function Home() {
                 </Button>
 
                 <div className="mt-12 gap-2 flex items-center">
-                  <img src="/photo.svg"></img>
+                  <Image
+                    alt="star"
+                    width={24}
+                    height={24}
+                    src="/photo.svg"
+                  ></Image>
                   <p>Result</p>
                 </div>
                 <div className="border w-full h-fit rounded-lg mt-2">
                   {image && (
                     <div className="w-[300px] h-[300px] ml-4 mb-4 mt-4 ">
-                      <img
+                      <Image
+                        width={24}
+                        height={24}
                         src={image}
                         alt="Generated"
                         className="w-full rounded-lg shadow-lg"

@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -45,7 +46,7 @@ export const GeminiAi = () => {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <img src="/chat.svg" alt="chat" className="w-12 h-12 cursor-pointer" />
+        <Image width={12} height={12} src="/chat.svg" alt="chat"></Image>
       </DropdownMenuTrigger>
 
       <DropdownMenuContent className="w-[380px] h-[472px] flex flex-col">
