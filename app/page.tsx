@@ -178,8 +178,8 @@ export default function Home() {
                 {imagePreview && (
                   <div className="mt-2">
                     <Image
-                      width={24}
-                      height={24}
+                      width={200}
+                      height={200}
                       src={imagePreview}
                       alt="Preview"
                       className="object-cover border rounded-md"
